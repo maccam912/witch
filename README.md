@@ -10,7 +10,7 @@ Witch is a landscape Android roguelite built with Godot 4.7.2. The game runs off
 
 ## Install on Android
 
-Open the [APK builds](https://github.com/maccam912/witch/actions/workflows/android.yml), select a successful run on `main`, and download the artifact for the desired commit. Sign in to GitHub to download workflow artifacts. Extract the zip and open the signed APK on an ARM Android device. Each artifact includes a SHA-256 checksum.
+Open the [latest release](https://github.com/maccam912/witch/releases/latest), download the `Witch-<build>.apk` file, and open it on an ARM Android device. Each release includes `SHA256SUMS.txt` for verification. To find a specific build, browse [all releases](https://github.com/maccam912/witch/releases).
 
 ![Mossworks with the two thumb controls](docs/run.png)
 
@@ -62,7 +62,9 @@ mkdir -p build
 "$GODOT_BIN" --headless --export-debug Android build/Witch-debug.apk
 ```
 
-[Android CI](.github/workflows/android.yml) enumerates every commit introduced by a push to main, then runs one build per revision. Each job checks LFS, imports, tests, signs and verifies its APK. The version code is the workflow run number times 1000 plus the one-based position in the push. A manual dispatch rebuilds the selected main revision. Signing uses the repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEY_PASSWORD` with the alias `witch`. Keys stay outside the project.
+[Android CI](.github/workflows/android.yml) builds every commit introduced by a push to `main`. Each job checks LFS, imports, tests, signs and verifies its APK. A manual dispatch rebuilds the selected `main` revision. Signing uses the repository secrets `ANDROID_KEYSTORE_BASE64` and `ANDROID_KEY_PASSWORD` with the alias `witch`. Keys stay outside the project.
+
+Each successful build gets a GitHub release tagged `build-<number>`. The build number matches the Android version code and equals the workflow run number times 1000 plus the commit's one-based position in the push. For example, two commits in run 2 produce builds 2001 and 2002. The highest published build stays **Latest** even if an older run finishes later. Rerunning a job preserves existing releases.
 
 ### Art and sound
 
